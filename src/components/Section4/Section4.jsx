@@ -25,6 +25,30 @@ const Surato = ({ image, title }) => {
 };
 
 
+const StatsList = ({ items }) => (
+  <div className="flex flex-col md:grid md:grid-cols-3 gap-0 md:gap-4 md:border-t border-[#262626] md:pt-8 text-center md:text-left">
+    {items.map((item, idx) => (
+      <div
+        key={item.id}
+        className={`py-6 md:py-0 ${
+          idx !== items.length - 1
+            ? "border-b border-dashed border-[#333] md:border-none"
+            : ""
+        }`}
+      >
+        <p className="text-[#CAFF33] text-[36px] font-bold">
+          {item.number}
+        </p>
+
+        <p className="text-[#B3B3B3] text-[14px] mt-1">
+          {item.text}
+        </p>
+      </div>
+    ))}
+  </div>
+);
+
+
 const Section4 = () => {
 
   const cards = [
@@ -114,14 +138,14 @@ const Section4 = () => {
 
 
   return (
-    <section className="bg-[#1A1A1A] p-10 min-h-screen text-white flex flex-col gap-12">
+    <section className="bg-[#1A1A1A] p-5 md:p-10 min-h-screen text-white flex flex-col gap-12">
 
-      <div className="mt-[80px]">
-        <p className="text-[#CAFF33] text-[40px] font-medium">
+      <div className="mt-[40px] md:mt-[80px] text-center md:text-left">
+        <p className="text-[#CAFF33] text-[32px] md:text-[40px] font-medium">
           Use Cases
         </p>
 
-        <p className="text-[#B3B3B3] text-[18px] font-normal max-w-3xl">
+        <p className="text-[#B3B3B3] text-[16px] md:text-[18px] font-normal max-w-3xl mx-auto md:mx-0">
           At YourBank, we cater to the diverse needs of individuals and businesses alike, offering a wide range of financial solutions.
         </p>
       </div>
@@ -144,10 +168,10 @@ const Section4 = () => {
 
 
 
-        <div className="flex flex-col justify-between">
+        <div className="flex flex-col justify-between text-center md:text-left">
 
           <div>
-            <h3 className="text-[28px] font-semibold mb-4">
+            <h3 className="text-[24px] md:text-[28px] font-semibold mb-4">
               For Individuals
             </h3>
 
@@ -158,27 +182,11 @@ const Section4 = () => {
 
 
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-[#262626] pt-8">
-
-            {stats.map((item)=>(
-              <div key={item.id}>
-
-                <p className="text-[#CAFF33] text-[36px] font-bold">
-                  {item.number}
-                </p>
-
-                <p className="text-[#B3B3B3] text-[14px] mt-1">
-                  {item.text}
-                </p>
-
-              </div>
-            ))}
-
-          </div>
+          <StatsList items={stats} />
 
 
 
-          <button className="mt-8 bg-[#1A1A1A] border border-[#262626] text-white px-6 py-3 rounded-full text-[14px] w-[148px] ">
+          <button className="mt-8 mx-auto md:mx-0 bg-[#1A1A1A] border border-[#262626] text-white px-6 py-3 rounded-full text-[14px] w-[148px]">
             Learn More
           </button>
 
@@ -187,10 +195,10 @@ const Section4 = () => {
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ">
 
-        <div className="flex flex-col justify-between">
+        <div className="flex flex-col justify-between text-center md:text-left">
 
           <div>
-            <h3 className="text-[28px] font-semibold mb-4">
+            <h3 className="text-[24px] md:text-[28px] font-semibold mb-4">
               For Business
             </h3>
 
@@ -201,27 +209,11 @@ const Section4 = () => {
 
 
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-[#262626] pt-8">
-
-            {Odamcha.map((item)=>(
-              <div key={item.id}>
-
-                <p className="text-[#CAFF33] text-[36px] font-bold">
-                  {item.number}
-                </p>
-
-                <p className="text-[#B3B3B3] text-[14px] mt-1">
-                  {item.text}
-                </p>
-
-              </div>
-            ))}
-
-          </div>
+          <StatsList items={Odamcha} />
 
 
 
-          <button className="mt-8 bg-[#1A1A1A] border border-[#262626] text-white px-6 py-3 rounded-full text-[14px] w-[148px] ">
+          <button className="mt-8 mx-auto md:mx-0 bg-[#1A1A1A] border border-[#262626] text-white px-6 py-3 rounded-full text-[14px] w-[148px]">
             Learn More
           </button>
 
